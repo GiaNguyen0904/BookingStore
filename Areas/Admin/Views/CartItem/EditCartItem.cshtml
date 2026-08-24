@@ -1,0 +1,64 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+@model BookStoreWeb.Models.CartItem
+
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-md-6">
+                <!-- general form elements -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">CartItem</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form asp-controller="CartItem" 
+                          asp-action="EditCartItem" method="post">
+                        <input type="hidden" asp-for="CartItemId" />
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="CartID">CartID</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="CartId"
+                                       placeholder="Enter CartID">
+                            </div>
+                            <div class="form-group">
+                                <label for="Amount">Amount</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="Amount"
+                                       placeholder="Enter Amount">
+                            </div>
+                            <div class="form-group">
+                                <label for="BookID">BookID</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="BookId"
+                                       placeholder="Enter BookID">
+                            </div>
+
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+
+
+            </div>
+            <!--/.col (left) -->
+
+        </div>
+        <!-- /.row -->
+    </div><!-- /.container-fluid -->
+</section>

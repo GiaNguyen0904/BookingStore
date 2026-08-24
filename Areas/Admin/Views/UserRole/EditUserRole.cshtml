@@ -1,0 +1,39 @@
+@model BookStoreWeb.Areas.Admin.Models.EditUserRoleModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Edit User Roles</h3>
+                    </div>
+                    <form asp-action="Edit" asp-controller="UserRole" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="UserId" type="hidden" />
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>UserName</label>
+                                <input asp-for="UserName" class="form-control" disabled />
+                            </div>
+                            <div class="form-group">
+                                <label>Role</label>
+                                <select asp-for="SelectedRole" class="form-control">
+                                    <option value="">-- Select Role --</option>
+                                    @foreach(var r in Model.Roles){
+                                        <option value="@r" selected="@(r==Model.SelectedRole)">@r</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

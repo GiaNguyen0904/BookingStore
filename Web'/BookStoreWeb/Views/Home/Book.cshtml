@@ -1,0 +1,97 @@
+﻿@model BookStoreWeb.Models.ViewModels.BookDetailViewModel
+
+<div id="templatemo_main">
+
+    <div class="book-detail">
+
+        <!-- LEFT: Book cover -->
+        <div class="book-cover">
+            <div class="img_frame img_frame_13 img_nom">
+                <span></span> 
+                <img src="@Model.Book.BookCover" alt="@Model.Book.AltText ?? Model.Book.BookName" /> 
+            </div> </div>
+
+        <!-- RIGHT: Book info -->
+        <div class="book-info">
+            <h2>@Model.Book.BookName</h2>
+
+            <p class="book-price">
+                Price: <span>@Model.Book.UnitPrice</span>
+            </p>
+
+            <ul class="book-meta">
+                <li><strong>Author:</strong> @Model.Book.Author</li>
+                @if (!string.IsNullOrEmpty(Model.Book.Translator))
+                {
+                    <li><strong>Translator:</strong> @Model.Book.Translator</li>
+                }
+                <li><strong>Publisher:</strong> @Model.Book.Publisher</li>
+                <li><strong>Publish Date:</strong> @Model.Book.PublishDate</li>
+                <li><strong>Pages:</strong> @Model.Book.Pages</li>
+            </ul>
+
+            <div class="book-actions">
+                <a href="#" class="more add-to-cart" data-book-id="@Model.Book.BookId">Add to Cart</a>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="#" class="more buy-now" data-book-id="@Model.Book.BookId">Buy Now</a>
+                }
+                else
+                {
+                    <a class="more buy-now-login"
+                       asp-area="Identity"
+                       asp-page="/Account/Login">
+                        Buy Now
+                    </a>
+                }
+            </div>
+
+            <div class="quantity-container">
+                <button type="button" class="qty-btn" onclick="decreaseQuantity()">-</button>
+                <input id="quantity" type="text" class="qty-input" value="1" readonly />
+                <button type="button" class="qty-btn" onclick="increaseQuantity()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Description -->
+    <div class="book-description">
+        <h4>Description</h4>
+        <p>@Model.Book.BookDesc</p>
+    </div>
+
+    <div class="clear"></div>
+
+    <!-- Similar books -->
+    <div class="similar-books">
+        <h4 class="section-title">Similar Books</h4>
+
+        @{
+            int i = 0;
+        }
+
+        @foreach (var item in Model.SimilarBooks)
+        {
+            var extraClass = (i % 4 == 3) ? "no_margin_right" : "";
+            <div class="col one_fourth @extraClass">
+                <div class="img_frame img_frame_13 img_nom">
+                    <span></span>
+                    <img src="@item.BookCover" alt="@item.AltText" style="width:163px;height:auto;" />
+                </div>
+                <h4 class="book-title" title="@item.BookName">@item.BookName</h4>
+                <p>@item.BookDesc</p>
+
+                <a href="~/home/book/@item.BookId" class="more">More</a>
+            </div>
+
+            i++;
+        }
+
+        <div class="clear"></div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/book-details.js"></script>
+}

@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+@model BookStoreWeb.Models.Cart
+
+
+<section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Book</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form asp-controller="Cart" asp-action="AddNew" method="post">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="UserID">UserID</label>
+                    <input type="text" 
+                           class="form-control"
+                                       asp-for="AspNetUserId"
+                                       placeholder="Enter UserID">
+                  </div>
+                  <div class="form-group">
+                    <label for="CartDate">CartDate</label>
+                    <input type="date"
+                        class="form-control"
+                        asp-for="CartDate"
+                        placeholder="Enter Date">
+                  </div>
+                  
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+
+
+          </div>
+          <!--/.col (left) -->
+         
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>

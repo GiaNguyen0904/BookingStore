@@ -1,0 +1,1469 @@
+/*
+Bookstore Template 
+http://www.templatemo.com/preview/templatemo_360_bookstore 
+*/
+
+body {
+	margin: 0;
+	padding: 0;
+	color: #e4e4da;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 20px;
+	background-color: #242423;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #fff;
+	font-weight: 400;
+	padding: 0;
+	margin: 0;
+	font-family: "MS Serif", "New York", serif
+}
+
+h1 {
+	font-size: 32px;
+	margin-bottom: 20px;
+}
+
+h2 {
+	font-size: 26px;
+	margin-bottom: 20px;
+}
+
+h3 {
+	font-size: 20px;
+	margin-bottom: 20px;
+}
+
+h4 {
+	font-size: 18px;
+	margin-bottom: 10px;
+}
+
+h5 {
+	font-size: 16px
+}
+
+h6 {
+	font-size: 14px
+}
+
+.header {
+	display: block
+}
+
+.left {
+	float: left
+}
+
+.right {
+	float: right
+}
+
+img {
+	margin: 0;
+	padding: 0;
+}
+
+.img_border {
+	background: #3e3e3d;
+	padding: 4px;
+	border: 1px solid #161615;
+}
+
+.img_frame {
+	position: relative;
+	display: block;
+	padding: 7px;
+	width: 177px;
+	height: 281px; /*  THIS IS THE FIX */
+}
+
+	.img_frame span {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 0;
+	}
+
+	.img_frame img, .img_frame iframe {
+		position: absolute;
+		left: 7px;
+		right: 7px;
+		top: 7px;
+		margin: auto;
+		border-radius: 2px;
+		z-index: 100;
+	}
+
+.img_frame_new {
+	width: 157px;
+	height: 280px;
+}
+
+	.img_frame_new span {
+		background: url(../images/templatemo_image_frame_13.png);
+		width: 177px;
+		height: 281px;
+	}
+
+.img_frame_13 {
+	width: 157px;
+	height: 280px;
+}
+
+	.img_frame_13 span {
+		background: url(../images/templatemo_image_frame_13.png);
+		width: 177px;
+		height: 281px;
+	}
+
+
+.img_nom {
+	display: block;
+	margin-bottom: 15px;
+}
+
+.img_fl {
+	float: left;
+	margin: 3px 15px 5px 0;
+}
+
+.img_fr {
+	float: left;
+	margin: 3px 0 5px 15px;
+}
+
+a:link, a:visited {
+	color: #c49e33;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:hover, a:active {
+	outline: none;
+}
+
+a.more {
+	clear: both;
+	display: block;
+	width: 77px;
+	height: 28px;
+	line-height: 28px;
+	color: #333;
+	text-align: center;
+	text-decoration: none;
+	background: url(../images/templatemo_button.png) no-repeat;
+	border: none;
+	cursor: pointer;
+}
+
+em {
+	color: #c49e33
+}
+
+p {
+	margin: 0 0 15px 0
+}
+
+.list_bullet {
+	margin: 10px 0 10px 15px;
+	padding: 0;
+	list-style: none;
+}
+
+	.list_bullet li {
+		color: #e4e4da;
+		margin: 0 0 7px 0;
+		padding: 0 0 0 30px;
+		background: url(../images/templatemo_bullet.png) no-repeat scroll 0 3px;
+	}
+
+		.list_bullet li a {
+			color: #e4e4da;
+			font-weight: normal;
+			text-decoration: none;
+		}
+
+			.list_bullet li a:hover {
+				color: #fff;
+			}
+
+.clear {
+	clear: both;
+	display: block;
+}
+
+.h10 {
+	height: 10px
+}
+
+.h20 {
+	height: 20px
+}
+
+.h40 {
+	height: 40px
+}
+
+.no_bullet {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+	.no_bullet li {
+		margin: 0 0 20px 0;
+		padding: 0;
+	}
+
+a.header {
+	display: block;
+	font-weight: 700;
+}
+
+#templatemo_header_wrapper {
+	width: 100%;
+	min-height: 160px;
+	background: url(../images/templatemo_header.png) repeat-x top
+}
+
+#templatemo_footer_wrapper {
+	width: 100%;
+	background: url(../images/templatemo_footer.png) repeat-x top
+}
+
+#templatemo_header, #templatemo_main, #templatemo_footer {
+	width: 960px;
+	padding: 40px 10px;
+	margin: 0 auto;
+}
+
+#site_title {
+	float: left;
+}
+
+	#site_title a {
+		display: block;
+		font-size: 12px;
+		font-family: Georgia, "Times New Roman", Times, serif;
+		width: 246px;
+		height: 54px;
+		color: #acacac;
+		text-indent: -10000px;
+		background: url(../images/templatemo_logo.png) no-repeat top left;
+	}
+
+#templatemo_menu {
+	float: right;
+	margin-top: 15px;
+}
+
+#templatemo_slider_wrapper {
+	width: 100%;
+	height: 331px;
+	margin-top: 20px;
+	background: url(../images/templatemo_slider_bg.png)
+}
+
+#templatemo_slider {
+	width: 935px;
+	padding: 15px 15px;
+	height: 310px;
+	margin: 0 auto;
+	overflow: hidden;
+
+}
+/*------------------------- Quantity selector container --------------------------*/
+.quantity-container {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 10px;
+}
+
+/* Buttons for + and - */
+.qty-btn {
+	width: 28px;
+	height: 28px;
+	border: 1px solid #ccc;
+	background-color: #f4f4f4;
+	cursor: pointer;
+	font-weight: bold;
+	text-align: center;
+	line-height: 26px;
+	user-select: none;
+	border-radius: 4px;
+	transition: background 0.2s;
+}
+
+	.qty-btn:hover {
+		background-color: #ddd;
+	}
+
+/* Number input box */
+.qty-input {
+	width: 50px;
+	height: 28px;
+	text-align: center;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 14px;
+	outline: none;
+}
+
+	/* Remove browser default spin arrows */
+	.qty-input::-webkit-inner-spin-button,
+	.qty-input::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	.qty-input[type=number] {
+		-moz-appearance: textfield; /* Firefox */
+	}
+/*---------------------- Payment style -----------------------*/
+#order_main {
+	width: 960px;
+	padding: 40px 10px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: row;
+	gap: 40px;
+}
+
+.payment-container {
+	width: 550px;
+	background-color: #292929;
+	padding: 30px;
+	margin: 50px auto;
+	border: 1px solid #373736;
+	border-radius: 8px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+}
+
+	.payment-container input {
+		width: 100%;
+		padding: 10px;
+		margin: 8px 0;
+		border: 1px solid #373736;
+		background-color: #292929;
+		color: #fff;
+		border-radius: 4px;
+	}
+
+	.payment-container .submit_btn {
+		width: 100%;
+		margin-top: 10px;
+		background: url(../images/templatemo_button.png) no-repeat center;
+		height: 28px;
+		line-height: 28px;
+		border: none;
+		cursor: pointer;
+		color: #333;
+	}
+/* ---------------- Book Detail Page ---------------- */
+
+.book-detail {
+	display: flex;
+	gap: 40px;
+	margin-bottom: 40px;
+}
+
+.book-cover {
+	width: 220px;
+}
+
+	.book-cover img {
+		width: 163px;
+		height: auto;
+	}
+
+/* Right side info */
+.book-info {
+	flex: 1;
+}
+
+	.book-info h2 {
+		margin-bottom: 10px;
+		color: #fff;
+	}
+
+.book-price {
+	font-size: 14px;
+	margin-bottom: 15px;
+	color: #e4e4da;
+}
+
+	.book-price span {
+		color: #c49e33;
+		font-weight: bold;
+	}
+
+.book-meta {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 20px 0;
+}
+
+	.book-meta li {
+		margin-bottom: 6px;
+		color: #e4e4da;
+	}
+
+	.book-meta strong {
+		color: #c49e33;
+	}
+
+/* Buttons */
+.book-actions {
+	margin-top: 15px;
+}
+
+	.book-actions .more {
+		display: inline-block;
+		margin-right: 10px;
+	}
+
+/* Description */
+.book-description {
+	border-top: 1px solid #444443;
+	padding-top: 20px;
+}
+
+	.book-description h4 {
+		margin-bottom: 10px;
+	}
+
+	.book-description p {
+		line-height: 22px;
+		color: #e4e4da;
+	}
+/*similar book*/
+/* Section heading */
+.similar-books > .section-title {
+	margin: 30px 0 20px;
+	padding-top: 20px;
+	border-top: 1px solid #444443;
+	color: #fff;
+	max-width: none;
+	white-space: normal;
+}
+
+/* Book title */
+.similar-books .col .book-title {
+	max-width: 163px;
+	display: -webkit-box;
+	-webkit-line-clamp: 2; /* max 2 lines */
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.2em;
+	max-height: 2.4em;
+	min-height: 2.4em; /* ensures consistent spacing */
+}
+
+/* Book description */
+.similar-books .col p {
+	max-width: 163px;
+	display: -webkit-box;
+	-webkit-line-clamp: 3; /* max 3 lines */
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.2em;
+	max-height: 3.6em;
+	min-height: 3.6em; /* ensures consistent spacing */
+}
+/* Book titles for all book cards */
+.book-card .book-title {
+	max-width: 163px;
+	display: -webkit-box;
+	-webkit-line-clamp: 2; /* max 2 lines */
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.2em;
+	max-height: 2.4em;
+	min-height: 2.4em;
+}
+
+/* Book descriptions for all book cards */
+.book-card .book-desc {
+	max-width: 163px;
+	display: -webkit-box;
+	-webkit-line-clamp: 3; /* max 3 lines */
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.2em;
+	max-height: 3.6em;
+	min-height: 3.6em; /* ensures spacing */
+}
+/* ----------------------- Category + Search Bar ----------------------- */
+
+#templatemo_top_bar {
+	width: 960px;
+	margin: 0 auto 20px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* left side (category) */
+.top-bar-left {
+	display: flex;
+	align-items: center;
+}
+
+/* right side (search) */
+.top-bar-right {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.top-bar-right form {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.top-bar-right input[type="text"] {
+	width: 260px;
+	padding: 8px 10px;
+	border: 1px solid #373736;
+	border-radius: 4px;
+	background-color: #292929;
+	color: #e4e4da;
+	font-size: 12px;
+}
+
+	.top-bar-right input[type="text"]::placeholder {
+		color: #c49e33;
+	}
+
+.top-bar-right input[type="submit"] {
+	height: 28px;
+	padding: 0 16px;
+	background: url(../images/templatemo_button.png) no-repeat center;
+	border: none;
+	cursor: pointer;
+	color: #333;
+}
+/* ----------------------- Category Dropdown ----------------------- */
+
+#templatemo_category_bar {
+	width: auto;
+	margin: 0;
+}
+.category-wrapper {
+	position: relative;
+}
+.category-trigger {
+	width: 220px;
+	padding: 10px 15px;
+	background: #494947;
+	color: #c49e33;
+	cursor: pointer;
+	border: 1px solid #121211;
+	position: relative;
+}
+
+	.category-trigger:hover {
+		background: #5a5a58;
+	}
+
+.category-dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	min-width: 220px;
+	background: #1f1f1f;
+	border: 1px solid #444;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: none;
+	z-index: 999;
+}
+
+.category-trigger:hover .category-dropdown {
+	display: block;
+}
+
+.category-dropdown li {
+	list-style: none;
+	border-bottom: 1px solid #373736;
+}
+
+	.category-dropdown li a {
+		display: block;
+		padding: 8px 12px;
+		color: #e4e4da;
+		text-decoration: none;
+	}
+
+		.category-dropdown li a:hover {
+			background: #c49e33;
+			color: #242423;
+		}
+/* ----------------------- Cart Page Styles ----------------------- */
+
+.cart-title {
+	text-align: center;
+	margin-bottom: 5px;
+}
+
+.cart-subtitle {
+	text-align: center;
+	color: #c49e33;
+	margin-bottom: 20px;
+}
+
+.cart-divider {
+	border: none;
+	border-top: 1px solid #444443;
+	margin: 20px 0;
+}
+
+/* ----------------------- Cart Table ----------------------- */
+
+.cart-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+	table-layout: fixed; /* IMPORTANT for alignment */
+}
+
+	.cart-table th,
+	.cart-table td {
+		padding: 10px;
+		vertical-align: middle;
+	}
+
+	.cart-table th {
+		color: #c49e33;
+		font-weight: normal;
+	}
+
+	.cart-table tr {
+		border-bottom: 1px solid #373736;
+	}
+
+	.cart-table img {
+		width: 50px;
+	}
+
+/* Column layout & alignment */
+.col-img {
+	width: 70px;
+	text-align: center;
+}
+
+.col-name {
+	width: 40%;
+}
+
+.col-price,
+.col-total {
+	width: 15%;
+	text-align: right;
+}
+
+.col-amount {
+	width: 10%;
+	text-align: center;
+}
+
+.col-remove {
+	width: 50px;
+	text-align: center;
+}
+
+	.col-remove a {
+		color: #c49e33;
+		font-size: 14px;
+	}
+
+		.col-remove a:hover {
+			color: #fff;
+		}
+
+/* ----------------------- Bottom Section ----------------------- */
+
+.cart-bottom {
+	margin-top: 30px;
+}
+
+.cart-note,
+.cart-summary {
+	width: 48%;
+}
+
+	.cart-note textarea {
+		width: 100%;
+		height: 120px;
+		background: #292929;
+		color: #fff;
+		border: 1px solid #373736;
+		padding: 10px;
+		resize: none;
+	}
+
+	.cart-summary h3 {
+		margin-top: 15px;
+	}
+
+	.cart-summary p {
+		font-size: 11px;
+		color: #e4e4da;
+	}
+
+	.cart-summary button.submit_btn {
+		display: inline-block;
+		padding: 8px 22px;
+		background-color: #c49e33; /* gold */
+		color: #242423; /* dark text */
+
+		border: none;
+		border-radius: 4px;
+		font-size: 12px;
+		font-weight: bold;
+		cursor: pointer;
+		white-space: nowrap;
+		text-align: center;
+		transition: background-color 0.2s ease, transform 0.1s ease;
+	}
+
+		.cart-summary button.submit_btn:hover {
+			background-color: #ddb84a;
+		}
+
+		.cart-summary button.submit_btn:active {
+			transform: translateY(1px);
+		}
+
+		.cart-summary button.submit_btn:disabled {
+			background-color: #555;
+			cursor: not-allowed;
+		}
+
+/*----------------------- search bar -----------------------*/
+.search-bar {
+	width: 960px; /* same width as main content */
+	margin: 20px auto; /* spacing from top */
+	text-align: center;
+}
+
+	.search-bar form {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.search-bar input[type="text"] {
+		width: 300px;
+		padding: 8px 10px;
+		border: 1px solid #373736;
+		border-radius: 4px;
+		background-color: #292929;
+		color: #e4e4da;
+		font-size: 12px;
+		outline: none;
+	}
+
+		.search-bar input[type="text"]::placeholder {
+			color: #c49e33;
+		}
+
+	.search-bar input[type="submit"] {
+		padding: 0px 16px;
+		border: none;
+		background: url(../images/templatemo_button.png) no-repeat center;
+		height: 28px;
+		line-height: 28px;
+		color: #333;
+		cursor: pointer;
+		font-size: 12px;
+		border-radius: 4px;
+	}
+/*-----------------------Reset Password-----------------------*/
+.reset-box {
+	max-width: 520px;
+	margin: 80px auto;
+	padding: 40px;
+	background: #1f1f1f;
+	border-radius: 10px;
+	box-shadow: 0 0 30px rgba(0,0,0,0.6);
+	color: #ddd;
+}
+
+.reset-box h2 {
+	text-align: center;
+	color: #c49e33;
+	margin-bottom: 30px;
+	font-size: 28px;
+}
+
+.reset-box input {
+	width: 100%;
+	padding: 13px 15px;
+	margin-bottom: 14px;
+	border-radius: 5px;
+	border: 1px solid #444;
+	background: #2b2b2b;
+	color: #fff;
+	font-size: 15px;
+}
+
+	.reset-box input::placeholder {
+		color: #aaa;
+	}
+
+.reset-box .text-danger {
+	color: #ff6b6b;
+	font-size: 13px;
+	margin-bottom: 10px;
+	display: block;
+}
+
+.reset-box button {
+	width: 100%;
+	padding: 13px;
+	background: #c49e33;
+	border: none;
+	border-radius: 5px;
+	color: #111;
+	font-weight: bold;
+	font-size: 16px;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+	.reset-box button:hover {
+		background: #e0b84c;
+	}
+
+.reset-box .back-login {
+	margin-top: 18px;
+	text-align: center;
+}
+
+	.reset-box .back-login a {
+		color: #c49e33;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+		.reset-box .back-login a:hover {
+			text-decoration: underline;
+		}
+/*----------------------- Registry Page Styles -----------------------*/
+.registry-box {
+	width: 550px;
+	background-color: #292929;
+	padding: 30px;
+	margin: 50px auto;
+	border: 1px solid #373736;
+	border-radius: 8px;
+	text-align: center;
+}
+
+	.registry-box h2 {
+		color: #c49e33;
+		margin-bottom: 20px;
+	}
+
+	.registry-box input[type="text"],
+	.registry-box input[type="email"],
+	.registry-box input[type="password"] {
+		width: 100%;
+		padding: 10px;
+		margin: 8px 0;
+		border: 1px solid #373736;
+		background-color: #292929;
+		color: #fff;
+		border-radius: 4px;
+	}
+
+	.registry-box button.submit_btn {
+		width: 100%;
+		margin-top: 10px;
+		background: url(../images/templatemo_button.png) no-repeat center;
+		height: 28px;
+		line-height: 28px;
+		border: none;
+		cursor: pointer;
+		color: #333;
+	}
+
+	.registry-box small {
+		display: block;
+		margin: 15px 0 10px;
+		color: #e4e4da;
+	}
+
+.social-login {
+	display: flex;
+	gap: 10px;
+}
+
+	.social-login button {
+		flex: 1;
+		padding: 10px 0;
+		border: none;
+		cursor: pointer;
+		color: #fff;
+		font-weight: bold;
+		border-radius: 4px;
+	}
+
+	.social-login .google {
+		background-color: #db4437;
+	}
+
+	.social-login .facebook {
+		background-color: #3b5998;
+	}
+
+.back-arrow {
+	float: left;
+	cursor: pointer;
+	color: #c49e33;
+	font-size: 20px;
+	margin-bottom: 10px;
+}
+
+.form-row {
+	display: flex;
+	gap: 15px;
+}
+
+	.form-row .form-control {
+		flex: 1;
+	}
+/*-----------------------Login-specific styles -----------------------*/
+.login-box {
+	width: 550px;
+	background-color: #292929;
+	padding: 30px;
+	margin: 50px auto;
+	border: 1px solid #373736;
+	border-radius: 8px;
+	text-align: center;
+}
+
+	.login-box h2 {
+		color: #c49e33;
+		margin-bottom: 20px;
+	}
+
+	.login-box input[type="email"],
+	.login-box input[type="password"] {
+		width: 100%;
+		padding: 10px;
+		margin: 8px 0;
+		border: 1px solid #373736;
+		background-color: #292929;
+		color: #fff;
+		border-radius: 4px;
+	}
+
+	.login-box button.submit_btn {
+		width: 100%;
+		margin-top: 10px;
+		background: url(../images/templatemo_button.png) no-repeat center;
+		height: 28px;
+		line-height: 28px;
+		border: none;
+		cursor: pointer;
+		color: #333;
+	}
+
+	.login-box .extra-links {
+		margin: 15px 0;
+		font-size: 12px;
+		color: #e4e4da;
+	}
+
+		.login-box .extra-links a {
+			color: #c49e33;
+			text-decoration: none;
+		}
+
+			.login-box .extra-links a:hover {
+				text-decoration: underline;
+			}
+
+	.login-box small {
+		display: block;
+		margin: 15px 0 10px;
+		color: #e4e4da;
+	}
+
+.social-login {
+	display: flex;
+	gap: 10px;
+}
+
+	.social-login button {
+		flex: 1;
+		padding: 10px 0;
+		border: none;
+		cursor: pointer;
+		color: #fff;
+		font-weight: bold;
+		border-radius: 4px;
+	}
+
+	.social-login .google {
+		background-color: #db4437;
+	}
+
+	.social-login .facebook {
+		background-color: #3b5998;
+	}
+/*----------------------- Forgot password-specific styles -----------------------*/
+.forgot-box {
+	width: 550px;
+	background-color: #292929;
+	padding: 30px;
+	margin: 50px auto;
+	border: 1px solid #373736;
+	border-radius: 8px;
+	text-align: center;
+}
+
+	.forgot-box h2 {
+		color: #c49e33;
+		margin-bottom: 20px;
+	}
+
+	.forgot-box input[type="email"] {
+		width: 100%;
+		padding: 10px;
+		margin: 8px 0;
+		border: 1px solid #373736;
+		background-color: #292929;
+		color: #fff;
+		border-radius: 4px;
+	}
+
+	.forgot-box .info-text {
+		font-size: 11px;
+		color: #e4e4da;
+		margin: 10px 0 15px;
+	}
+
+		.forgot-box .info-text a {
+			color: #c49e33;
+			text-decoration: none;
+		}
+
+			.forgot-box .info-text a:hover {
+				text-decoration: underline;
+			}
+
+	.forgot-box .button-group {
+		display: flex;
+		gap: 10px;
+		justify-content: center;
+		margin-top: 10px;
+		align-items: center;
+		padding-left: 10px;
+	}
+
+	.forgot-box button {
+		padding: 0px 20px;
+		border-radius: 4px;
+		border: none;
+		cursor: pointer;
+		font-weight: bold;
+	}
+
+		.forgot-box button.send {
+			background: url(../images/templatemo_button.png) no-repeat center;
+			height: 28px;
+			line-height: 28px;
+			color: #333;
+			text-align: center;
+		}
+
+		.forgot-box button.cancel {
+			background: url(../images/templatemo_button.png) no-repeat center;
+			color: #333;
+			height: 28px;
+			line-height: 28px;
+			text-align: center;
+		}
+
+	.forgot-box small {
+		display: block;
+		margin: 15px 0 10px;
+		color: #e4e4da;
+	}
+
+.social-login {
+	display: flex;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+	.social-login button {
+		flex: 1;
+		padding: 10px 0;
+		border: none;
+		cursor: pointer;
+		color: #fff;
+		font-weight: bold;
+		border-radius: 4px;
+	}
+
+	.social-login .google {
+		background-color: #db4437;
+	}
+
+	.social-login .facebook {
+		background-color: #3b5998;
+	}
+/* ----------------------- Account Page ----------------------- */
+
+.account-box {
+	width: 550px;
+	margin: 60px auto;
+	padding: 40px;
+	background: #1f1f1f;
+	border: 1px solid #373736;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.account-title {
+	font-size: 32px;
+	color: #fff;
+	text-align: center;
+	margin-bottom: 8px;
+	font-family: "MS Serif", "New York", serif;
+}
+
+.account-divider {
+	width: 120px;
+	height: 2px;
+	background-color: #c49e33;
+	margin: 0 auto 30px;
+}
+
+.account-info {
+	text-align: left;
+	margin-top: 20px;
+}
+
+	.account-info p {
+		font-size: 13px;
+		color: #e4e4da;
+		margin-bottom: 15px;
+	}
+
+	.account-info strong {
+		color: #c49e33;
+		display: inline-block;
+		width: 90px;
+	}
+.account-actions {
+	margin-top: 30px;
+	text-align: center;
+}
+
+	/* Using your existing custom button style */
+	.account-actions a.more {
+		display: inline-block;
+		width: 120px;
+		height: 28px;
+		line-height: 28px;
+		background: url(../images/templatemo_button.png) no-repeat center;
+		color: #333;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+	}
+/*----------------------- Blog Styles -----------------------*/
+
+.post {
+	clear: both;
+	margin: 0 0 40px 0;
+	padding: 0 0 40px 0;
+	border-bottom: 1px solid #444443;
+}
+
+.post_header {
+	float: left;
+	width: 500px;
+}
+
+	.post_header h2 {
+		margin-bottom: 10px;
+	}
+
+.post_date {
+	float: right;
+	width: 80px;
+	border-left: 1px solid #444443;
+	padding-left: 15px;
+	line-height: 30px;
+	font-size: 28px;
+	color: #cba438;
+}
+
+	.post_date span {
+		display: block;
+		color: #636260;
+		font-size: 14px;
+		line-height: 16px;
+	}
+
+.post_meta a {
+	font-size: 10px;
+}
+
+.comment_list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+	.comment_list .comment_box {
+		padding: 20px;
+		border-bottom: 1px solid #444443;
+	}
+
+	.comment_list li {
+		margin-bottom: 20px;
+	}
+
+		.comment_list li ul {
+			list-style: none;
+			background: none;
+		}
+
+			.comment_list li ul li .comment_box {
+				background: #515150;
+			}
+
+.comment_content {
+	float: right;
+	width: 470px;
+}
+
+.comment_list li ul li.depth_2 .comment_content {
+	width: 430px;
+}
+
+.comment_list li ul li.depth_3 .comment_box {
+	background: #757572;
+}
+
+.comment_list li ul li.depth_3 .comment_content {
+	width: 390px;
+}
+
+#comment_form {
+	margin-top: 40px
+}
+
+	#comment_form textarea {
+		color: #fff;
+		background: #292929;
+		border: 1px solid #373736;
+		height: 150px;
+		padding: 5px;
+		width: 360px;
+		font-family: Tahoma, Geneva, sans-serif;
+		font-size: 12px;
+		margin-top: 5px;
+	}
+
+	#comment_form .form_row {
+		width: 100%;
+		margin-bottom: 15px;
+	}
+
+	#comment_form form input {
+		color: #fff;
+		padding: 5px;
+		width: 200px;
+		background: #292929;
+		border: 1px solid #373736;
+		font-family: Tahoma, Geneva, sans-serif;
+		font-size: 12px;
+		margin-top: 5px;
+	}
+
+	#comment_form .submit_btn {
+		width: 77px;
+		height: 28px;
+		color: #333;
+		margin: 10px 0px;
+		background: url(../images/templatemo_button.png) no-repeat;
+		border: none;
+		cursor: pointer;
+	}
+
+
+#contact_form {
+	padding: 0;
+	margin: 0;
+}
+
+	#contact_form form {
+		margin: 0;
+		padding: 0;
+	}
+
+		#contact_form form .input_field {
+			width: 300px;
+			padding: 5px;
+			background: #292929;
+			color: #fff;
+			font-size: 11px;
+			border: 1px solid #373736;
+			margin-top: 2px;
+			font-family: Tahoma, Geneva, sans-serif;
+			font-size: 12px;
+			margin-top: 5px;
+		}
+
+		#contact_form form label {
+			display: block;
+			margin-right: 12px;
+			font-size: 12px;
+		}
+
+		#contact_form form textarea {
+			width: 455px;
+			height: 200px;
+			padding: 5px;
+			color: #fff;
+			background: #292929;
+			border: 1px solid #373736;
+			margin-top: 2px;
+			font-family: Tahoma, Geneva, sans-serif;
+			font-size: 12px;
+			margin-top: 5px;
+		}
+
+		#contact_form form .submit_btn {
+			width: 77px;
+			height: 28px;
+			line-height: 28px;
+			color: #333;
+			margin: 10px 0px;
+			background: url(../images/templatemo_button.png) no-repeat;
+			border: none;
+			cursor: pointer;
+		}
+
+.sidebar_box {
+	clear: both;
+	margin-bottom: 40px
+}
+
+.col {
+	float: left;
+	margin: 0 30px 30px 0;
+}
+
+.half {
+	width: 465px;
+	margin-bottom: 30px;
+}
+
+.one_third {
+	width: 300px;
+}
+
+#content, .two-third {
+	width: 630px;
+}
+
+#sidebar {
+	width: 270px;
+	padding-left: 30px;
+	border-left: 1px solid #494947;
+}
+
+.one_fourth {
+	width: 217px;
+}
+
+.no_margin_right {
+	margin-right: 0;
+}
+
+.last_box {
+	margin-bottom: 0;
+	background: none;
+}
+
+#templatemo_footer h4 {
+	color: #000;
+}
+
+#templatemo_footer {
+	color: #333;
+}
+
+	#templatemo_footer a {
+		color: #000;
+	}
+
+.footer_gallery {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+	.footer_gallery li {
+		margin: 0 10px 10px 0;
+		padding: 0;
+		display: block;
+		float: left;
+	}
+
+.paging {
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+	.paging ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+		.paging ul li {
+			margin: 0;
+			padding: 0;
+			display: inline;
+		}
+
+			.paging ul li a {
+				float: left;
+				display: block;
+				color: #ccc;
+				text-decoration: none;
+				margin-right: 5px;
+				padding: 5px 10px;
+				background: #494947;
+				border: 1px solid #121211;
+			}
+
+				.paging ul li a:hover {
+					background: #c49e33;
+					color: #fff;
+				}

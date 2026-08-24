@@ -1,0 +1,81 @@
+﻿@model BookStoreWeb.Areas.Identity.Data.ApplicationUser
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-md-6">
+                <!-- general form elements -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Edit User</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form asp-controller="User"
+                          asp-action="EditUser" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="Id" type="hidden" />
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="FirstName">First Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="FirstName"
+                                       placeholder="Enter First Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="LastName">Last Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="LastName" placeholder="Enter Last Name">
+                            </div>
+
+                       
+
+                            <div class="form-group">
+                                <label for="PhoneNumber">Phone Number</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="PhoneNumber"
+                                       placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Email">Email</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="Email"
+                                       placeholder="Enter email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Balance">Balance</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="Balance"
+                                       placeholder="Enter balance">
+                            </div>
+
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+
+
+            </div>
+            <!--/.col (left) -->
+
+        </div>
+        <!-- /.row -->
+    </div><!-- /.container-fluid -->
+</section>

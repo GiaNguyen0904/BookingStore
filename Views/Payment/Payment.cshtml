@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "_Layout";
+}
+@model BookStoreWeb.Models.ViewModels.CartViewModel
+
+<div id="order_main">
+    <div class="payment-container">
+        <h2>Payment</h2>
+        <form method="post" asp-action="Payment">
+            @Html.AntiForgeryToken()
+
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" name="customerName" placeholder="Full Name" required />
+            <label for="customer-phone">Phone</label>
+            <input type="text" id="customer-phone" name="customerPhone" placeholder="Phone" required />
+
+
+            <label for="customer-address">Address</label>
+            <input type="text" id="customer-address" name="customerAddress" placeholder="Address" required />
+
+            <input type="hidden" name="orderId" value="@ViewBag.OrderId" />
+            <button type="submit" class="submit_btn">Proceed</button>
+        </form>
+    </div>
+
+    <div class="payment-books" style="width:380px;border-left:1px solid #e0e0e0;padding-left:16px;padding-top: 8px;">
+        <h3>Your Books (@Model.ItemCount)</h3>
+
+        @if (Model.Items == null || !Model.Items.Any())
+        {
+            <p>Your cart is empty.</p>
+        }
+        else
+        {
+            <ul style="list-style:none;padding:0;margin:0;">
+                @foreach (var item in Model.Items)
+                {
+                    <li style="display:flex;gap:12px;padding:12px 0;align-items:center;">
+                        <img src="@item.BookCover" alt="@item.AltText" style="width:64px;height:90px;object-fit:cover;" />
+                        <div style="flex:1;">
+                            <div style="font-weight:600;">@item.BookName</div>
+                            <div>Qty: @item.Amount</div>
+                            <div>Price: @item.UnitPrice.ToString("C")</div>
+                        </div>
+                        <div style="font-weight:600;">@item.SubTotal.ToString("C")</div>
+                    </li>
+                }
+            </ul>
+
+            <div style="margin-top:12px;font-weight:700;border-top:1px solid #f0f0f0;">
+                Grand Total: @Model.GrandTotal.ToString("C")
+            </div>
+        }
+    </div>
+</div> <!-- END of main -->

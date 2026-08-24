@@ -1,0 +1,115 @@
+﻿@model List<BookStoreWeb.Models.Book>
+@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+
+                        <a asp-area="admin" asp-action="AddNew" asp-controller="Book" class="btn btn-primary"> Create New</a> @*add*@
+
+                        <p> @ViewBag.Thongbao </p> @*search*@
+                        <div class="card-tools">
+                            <form method="post" asp-action="SearchByName" asp-controller="book"> 
+                                <div class="input-group input-group-sm" style="width: 150px;">
+                                    <input type="text"
+                                           name="txtKeywords"
+                                           class="form-control float-right" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h3 class="card-title">Item</h3>
+                    <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>BookID</th>
+                                        <th>BookName</th>
+                                        <th>BookDesc</th>
+                                        <th>CategoryID</th>
+                                        <th>Author</th>
+                                        <th>Translator</th>
+                                        <th>Publisher</th>
+                                        <th>PublishDate</th>
+                                        <th>BookCover</th>
+                                        <th>Pages</th>
+                                        <th>UnitPrice</th>
+                                        <th>DiscountID</th>
+                                        <th>Stock</th>
+                                        <th>ReorderQuantity</th>
+                                        <th>ReorderLevel</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Where(b => b.IsActive == true))
+                                    {
+                                        <tr>
+                                            <td>@item.BookId</td>
+                                            <td>@item.BookName</td>
+                                            <td>@item.BookDesc</td>
+                                            <td>@item.CategoryId</td>
+                                            <td>@item.Author</td>
+                                            <td>@item.Translator</td>
+                                            <td>@item.Publisher</td>
+                                            <td>@item.PublishDate</td>
+                                            <td>
+                                                <img src="@item.BookCover"
+                                                     alt="@item.AltText"
+                                                     style="width:80px; height:auto;" />
+                                            </td>
+                                            <td>@item.Pages</td>
+                                            <td>@item.UnitPrice</td>
+                                            <td>@item.DiscountId</td>
+                                            <td>@item.Stock</td>
+                                            <td>@item.ReorderQuantity</td>
+                                            <td>@item.ReorderLevel</td>
+                                            <td>
+                                                <a asp-area="admin" asp-action="DeleteBook" asp-controller="book" asp-route-id="@item.BookId">Delete </a> <br>
+                                                <a asp-area="admin" asp-action="EditBook"   asp-controller="book" asp-route-id="@item.BookId">Edit </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>BookID</th>
+                                        <th>BookName</th>
+                                        <th>BookDesc</th>
+                                        <th>CategoryID</th>
+                                        <th>Author</th>
+                                        <th>Translator</th>
+                                        <th>Publisher</th>
+                                        <th>PublishDate</th>
+                                        <th>BookCover</th>
+                                        <th>Pages</th>
+                                        <th>UnitPrice</th>
+                                        <th>DiscountID</th>
+                                        <th>Stock</th>
+                                        <th>ReorderQuantity</th>
+                                        <th>ReorderLevel</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+</section>

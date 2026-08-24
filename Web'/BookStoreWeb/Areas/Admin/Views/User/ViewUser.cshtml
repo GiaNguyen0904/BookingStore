@@ -1,0 +1,86 @@
+﻿@model List<BookStoreWeb.Areas.Identity.Data.ApplicationUser>
+@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+
+                    
+
+                        <p> @ViewBag.Thongbao </p> @*search*@
+                        <div class="card-tools">
+                            <form method="post" asp-action="SearchByName" asp-controller="User" asp-area="Admin">
+                                <div class="input-group input-group-sm" style="width: 150px;">
+                                    <input type="text"
+                                           name="txtKeywords"
+                                           class="form-control float-right" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h3 class="card-title">User</h3>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>UserName</th>
+                                        <th>Full Name</th>
+                             
+                                        <th>Phone Number</th>
+                                        <th>Email</th>
+                                        <th>Balance</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.Id</td>
+                                            <td>@item.UserName</td>
+                                            <td>@(item.FirstName ?? "") @(" ") @(item.LastName ?? "")</td>
+                                  
+                                            <td>@item.PhoneNumber</td>
+                                            <td>@item.Email</td>
+                                            <td>@item.Balance.ToString("N2")</td>
+                                            <td>
+                                                <a asp-area="Admin" asp-action="EditUser" asp-controller="User" asp-route-id="@item.Id">Edit</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>UserName</th>
+                                        <th>Full Name</th>
+                            
+                                        <th>Phone Number</th>
+                                        <th>Email</th>
+                                        <th>Balance</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</section>

@@ -1,0 +1,206 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<div class="row">
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-info">
+
+            <div class="inner">
+
+                <h3>@ViewBag.TotalUsers</h3>
+
+                <p>Total Users</p>
+
+            </div>
+
+            <div class="icon">
+
+                <i class="fas fa-users"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-success">
+
+            <div class="inner">
+
+                <h3>@ViewBag.TotalOrders</h3>
+
+                <p>Total Orders</p>
+
+            </div>
+
+            <div class="icon">
+
+                <i class="fas fa-file-invoice"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-warning">
+
+            <div class="inner">
+
+                <h3>@ViewBag.TotalBooksSold</h3>
+
+                <p>Books Sold</p>
+
+            </div>
+
+            <div class="icon">
+
+                <i class="fas fa-book"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-danger">
+
+            <div class="inner">
+
+                <h3>@ViewBag.TotalRevenue.ToString("N0") $</h3>
+
+                <p>Total Revenue</p>
+
+            </div>
+
+            <div class="icon">
+
+                <i class="fas fa-dollar-sign"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-chart-line mr-1"></i> Revenue Statistics</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-danger">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-chart-pie mr-1"></i> Order Status</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="orderStatusChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-success">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-book-open mr-1"></i> Top Selling Books ( Top 5 ) </h3>
+            </div>
+            <div class="card-body">
+                <canvas id="topBookChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // 1. REVENUE CHART (Line Chart)
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.Labels)),
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: @Html.Raw(Json.Serialize(ViewBag.Data)),
+                        borderColor: 'rgba(60,141,188,1)',
+                        backgroundColor: 'rgba(60,141,188,0.1)', // Màu nền mờ dưới đường kẻ
+                        fill: true,
+                        tension: 0.4, // Làm đường kẻ cong mềm mại
+                        pointRadius: 5,
+                        pointBackgroundColor: 'rgba(60,141,188,1)'
+                    }]
+                },
+                options: { maintainAspectRatio: false, responsive: true }
+            });
+
+            // 2. TOP BOOKS CHART (Bar Chart)
+            const ctxBook = document.getElementById('topBookChart').getContext('2d');
+            new Chart(ctxBook, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.TopBookLabels)),
+                    datasets: [{
+                        label: 'Books Sold',
+                        data: @Html.Raw(Json.Serialize(ViewBag.TopBookData)),
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderColor: 'rgba(40, 167, 69, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: { maintainAspectRatio: false, responsive: true }
+            });
+
+            // 3. ORDER STATUS CHART (Doughnut)
+            const ctxOrderStatus = document.getElementById('orderStatusChart').getContext('2d');
+            new Chart(ctxOrderStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(ViewBag.OrderStatusLabels)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Serialize(ViewBag.OrderStatusData)),
+                        backgroundColor: ['#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc'],
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' } // Đưa chú thích xuống dưới cho thoáng
+                    }
+                }
+            });
+        });
+    </script>
+}

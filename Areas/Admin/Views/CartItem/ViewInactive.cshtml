@@ -1,0 +1,67 @@
+﻿@model List<BookStoreWeb.Models.CartItem>
+@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">CartItem</h3>
+
+                        <p> @ViewBag.Thongbao </p>
+                        <div class="card-tools">
+                            <form method="post" asp-action="SearchByUnitlPrice" asp-controller="CartItem">
+                                <div class="input-group input-group-sm" style="width: 150px;">
+                                    <input type="text"
+                                           name="txtKeywords"
+                                           class="form-control float-right" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>CartItemID</th>
+                                        <th>CartID</th>
+                                        <th>Amount</th>
+                                        <th>BookID</th>
+                                        <th>UnitPrice</th>
+                                        <th>SubTotal</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Where(b => b.IsActive == false))
+                                    {
+                                        <tr>
+                                            <td>@item.CartItemId</td>
+                                            <td>@item.CartId</td>
+                                            <td>@item.Amount</td>
+                                            <td>@item.BookId</td>
+                                            <td>@item.UnitPrice</td>
+                                            <td>@item.SubTotal</td>
+
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</section>

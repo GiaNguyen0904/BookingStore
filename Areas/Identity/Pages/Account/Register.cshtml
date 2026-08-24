@@ -1,0 +1,77 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div id="templatemo_main">
+    <div class="registry-box">
+        <h2>@ViewData["Title"]</h2>
+
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- First / Last Name -->
+            <div style="display:flex; gap:10px;">
+                <input asp-for="Input.FirstName"
+                       type="text"
+                       placeholder="First Name" />
+
+                <input asp-for="Input.LastName"
+                       type="text"
+                       placeholder="Last Name" />
+            </div>
+
+            <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            <span asp-validation-for="Input.LastName" class="text-danger"></span>
+
+            <!-- Email -->
+            <input asp-for="Input.Email"
+                   type="email"
+                   placeholder="Email" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+
+            <!-- Phone -->
+            <input asp-for="Input.PhoneNumber"
+                   type="text"
+                   placeholder="Phone" />
+            <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            <!-- Address -->
+            <input asp-for="Input.Address"
+                   type="text"
+                   placeholder="Address" />
+            <span asp-validation-for="Input.Address" class="text-danger"></span>
+            <!-- Passwords -->
+            <div style="display:flex; gap:10px;">
+                <input asp-for="Input.Password"
+                       type="password"
+                       placeholder="Password" />
+
+                <input asp-for="Input.ConfirmPassword"
+                       type="password"
+                       placeholder="Confirm Password" />
+            </div>
+
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+
+            <button type="submit" class="submit_btn">Register</button>
+            <div class="extra-links">
+                <span>
+                    Already have an account?
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Login</a>
+                </span>
+            </div>
+
+                <small>or Register with</small>
+            <div class="social-login">
+                <button class="google">Google</button>
+                <button class="facebook">Facebook</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

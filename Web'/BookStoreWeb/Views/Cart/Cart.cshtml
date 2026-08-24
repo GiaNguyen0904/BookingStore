@@ -1,0 +1,112 @@
+﻿@model BookStoreWeb.Models.ViewModels.CartViewModel
+
+<div id="templatemo_main">
+
+    <!-- Cart Title -->
+    <h1 class="cart-title">Your Cart</h1>
+    <h3 class="cart-subtitle">@Model.ItemCount items in cart</h3>
+
+    <div class="h20"></div>
+    <hr class="cart-divider">
+
+    <!-- Cart Table -->
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th class="col-img"></th>
+                <th class="col-name">Book Name</th>
+                <th class="col-price">Unit Price</th>
+                <th class="col-amount">Amount</th>
+                <th class="col-total">Total Price</th>
+                <th class="col-remove"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td class="col-img">
+                        <a asp-controller="Home" asp-action="Book" asp-route-id="@item.BookID">
+                            <img src="@item.BookCover"
+                                 alt="@item.AltText"
+                                 style="width:80px; height:auto;" />
+                        </a>
+                    </td>
+                    <td class="col-name">
+                        <a asp-controller="Home" asp-action="Book" asp-route-id="@item.BookID">
+                            @item.BookName
+                        </a>
+                    </td>
+                    <td class="col-price">@item.UnitPrice.ToString("C")</td>
+                    <td class="col-amount">@item.Amount</td>
+                    <td class="col-total">@item.SubTotal.ToString("C")</td>
+                    <td class="col-remove">
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="cartItemId" value="@item.CartItemID" />
+                            <input type="hidden" name="bookId" value="@item.BookID" />
+                            <button type="submit">✕</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="h20"></div>
+    <hr style="border:1px solid #444443;">
+
+    <!-- Bottom Section -->
+    <div class="h20"></div>
+
+    <div class="cart-bottom">
+        <div class="left cart-note">
+            <h2>Order Note</h2>
+            <textarea placeholder="Add a note for your order..."></textarea>
+        </div>
+
+        <div class="right cart-summary">
+            <h2>Order Detail</h2>
+            <h3>Total: @Model.GrandTotal.ToString("C")</h3>
+            <p>Shipping fees will be calculated on the checkout page.</p>
+            <p>You can also enter a discount code on the checkout page.</p>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <form method="post" asp-action="CreateOrder" asp-controller="Cart">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="selectedShipmentMethodId" value="1" />
+                    <button type="submit" class="submit_btn">Proceed to Payment</button>
+                </form>
+            }
+            else
+            {
+                <a class="submit_btn"
+                   asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="@Url.Action("Payment", "Payment")">
+                    Proceed to Payment
+                </a>
+            }
+        </div>
+        <div class="clear"></div>
+    </div>
+
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Select the Proceed buttons
+        const proceedButtons = document.querySelectorAll('.submit_btn');
+
+        proceedButtons.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                // Get the cart item count from the Razor model
+                const itemCount = @Model.ItemCount;
+
+                if (itemCount === 0) {
+                    e.preventDefault(); // Stop form submission / link redirect
+                    alert("Your cart is empty. Please add items before proceeding to payment.");
+                }
+            });
+        });
+    });
+</script>

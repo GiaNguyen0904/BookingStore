@@ -1,0 +1,23 @@
+﻿@model BookStoreWeb.Areas.Identity.Data.ApplicationUser
+
+<div id="templatemo_main">
+    <div class="account-box">
+
+        <h1 class="account-title">Your Account</h1>
+        <div class="account-divider"></div>
+
+        <div class="account-info">
+            <p>
+                <strong>Name:</strong> @Model.FirstName @Model.LastName
+            </p>
+
+            <p>
+                <strong>Address:</strong> @Model.Address
+            </p>
+
+            <p>
+                <strong>Phone:</strong> @Model.PhoneNumber
+            </p>
+        </div>
+    </div>
+</div>

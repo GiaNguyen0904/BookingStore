@@ -1,0 +1,146 @@
+﻿@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+@model BookStoreWeb.Models.Book
+
+
+<section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Book</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form asp-controller="Book" asp-action="AddNew" method="post">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="CBook">BookName</label>
+                    <input type="text" 
+                           class="form-control" 
+                           asp-for="BookName"  
+                           placeholder="Enter Name">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Description</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="BookDesc"
+                        placeholder="Enter Description">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="">CategoryId</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="CategoryId"
+                        placeholder="Enter CategoryID">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Author</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="Author"
+                        placeholder="Enter Author">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Translator</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="Translator"
+                        placeholder="Enter Translator">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Publisher</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="Publisher"
+                        placeholder="Enter Publisher">
+                  </div>
+                  <div class="form-group">
+                    <label for="">PublishDate</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="PublishDate"
+                        placeholder="Enter PublishDate">
+                  </div>
+                  <div class="form-group">
+                    <label for="">BookCover</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="BookCover"
+                        placeholder="Enter BookCover">
+                  </div>
+                  <div class="form-group">
+                    <label for="">AltText</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="AltText"
+                        placeholder="Enter AltText">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Pages</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="Pages"
+                        placeholder="Enter Pages">
+                  </div>
+                  <div class="form-group">
+                    <label for="">UnitPrice</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="UnitPrice"
+                        placeholder="Enter UnitPrice">
+                  </div>
+                  <div class="form-group">
+                    <label for="">DiscountID</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="DiscountId"
+                        placeholder="Enter DiscountID">
+                  </div>
+                  <div class="form-group">
+                    <label for="">Stock</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="Stock"
+                        placeholder="Enter Stock">
+                  </div>
+                  <div class="form-group">
+                    <label for="">ReorderQuantity</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="ReorderQuantity"
+                        placeholder="Enter ReorderQuantity">
+                  </div>
+                  <div class="form-group">
+                    <label for="">ReorderLevel</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="ReorderLevel"
+                        placeholder="Enter ReorderLevel">
+                  </div>
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+
+
+          </div>
+          <!--/.col (left) -->
+         
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>

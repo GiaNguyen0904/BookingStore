@@ -1,0 +1,20 @@
+﻿@model IEnumerable<BookStoreWeb.Models.Category>
+
+<div id="templatemo_category_bar">
+    <div class="category-trigger">
+        Browse Categories ▾
+
+        <ul class="category-dropdown">
+            @foreach (var c in Model)
+            {
+                <li>
+                    <a asp-controller="Category"
+                       asp-action="Index"
+                       asp-route-name="@c.CategoryName">
+                        @c.CategoryName
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>`

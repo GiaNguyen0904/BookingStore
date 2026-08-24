@@ -1,0 +1,114 @@
+﻿@model BookStoreWeb.Models.ViewModels.HomeIndexViewModel
+
+<div id="templatemo_main">
+
+    <div id="templatemo_top_bar">
+
+        <div class="top-bar-left">
+            @await Html.PartialAsync("_CategoryDropdown", Model.Categories)
+        </div>
+
+        <div class="top-bar-right search-bar">
+            <form asp-controller="Home"
+                  asp-action="Index"
+                  method="get">
+                <input type="text" name="q"
+                       value="@ViewBag.SearchQuery"
+                       placeholder="Search books..." />
+                <input type="submit" value="Search" />
+            </form>
+        </div>
+
+    </div>
+    <!--slider-->
+    @* <div id="templatemo_slider_wrapper">
+        <div id="templatemo_slider">
+            <div id="carousel">
+                <div class="panel">
+
+                    <div class="details_wrapper">
+
+                        <div class="details">
+
+                            <div class="detail">
+                                <h2><a href="#">Integer pellentesque velit</a></h2>
+                                <p>Fusce faucibus hendrerit cursus. Aenean faucibus, sapien quis vestibulum eleifend, libero ipsum pulvinar risus, quis dapibus arcu velit vitae erat.</p>
+                                <a href="#" title="Read more" class="more">Read more</a>
+                            </div><!-- /detail -->
+
+                            <div class="detail">
+                                <h2><a href="#">Donec lectus massa</a></h2>
+                                <p>Vestibulum sit amet hendrerit nisi. Nulla bibendum neque eget est condimentum ornare vestibulum nunc cursus. Lorem ipsum dolor sit amet elit.</p>
+                                <a href="#" title="Read more" class="more">Read more</a>
+                            </div><!-- /detail -->
+
+                            <div class="detail">
+                                <h2><a href="#">Pellentesque tempor velit</a></h2>
+                                <p>Aliquam consequat, diam sit amet iaculis ultrices, diam erat faucibus dolor, libero vel mi. Maecenas dignissim feugiat felis sed dictum.</p>
+                                <a href="#" title="Read more" class="more">Read more</a>
+                            </div><!-- /detail -->
+
+                        </div><!-- /details -->
+
+                    </div><!-- /details_wrapper -->
+
+                    <div class="paging">
+                        <div id="numbers"></div>
+                        <a href="javascript:void(0);" class="previous" title="Previous">Previous</a>
+                        <a href="javascript:void(0);" class="next" title="Next">Next</a>
+                    </div><!-- /paging -->
+
+                    <a href="javascript:void(0);" class="play" title="Turn on autoplay">Play</a>
+                    <a href="javascript:void(0);" class="pause" title="Turn off autoplay">Pause</a>
+
+                </div><!-- /panel -->
+
+                <div id="slider-image-frame">
+                    <div class="backgrounds">
+
+                        <div class="item item_1">
+                            <img src="~/images/Books/to-kill-a-mockingbird.jpg" alt="Slider 01" />
+                        </div><!-- /item -->
+
+                        <div class="item item_2">
+                            <img src="~/images/Books/gone-with-the-wind.jpg" alt="Slider 02" />
+                        </div><!-- /item -->
+
+                        <div class="item item_3">
+                            <img src="~/images/Books/riddley-walker.jpg" alt="Slider 03" />
+                        </div><!-- /item -->
+
+                    </div><!-- /backgrounds -->
+                </div>
+            </div>
+        </div> <!-- END of templatemo_slider -->
+    </div> <!-- END of templatemo_slider_wrapper --> *@
+    
+    <div class="clear h40"></div>
+
+    @* main =============================== *@
+
+    @{
+        int i = 0;
+    }
+
+    @foreach (var item in Model.Books)
+    {
+        var extraClass = (i % 4 == 3) ? "no_margin_right" : "";
+        <div class="col one_fourth @extraClass book-card">
+            <div class="img_frame img_frame_13 img_nom">
+                <span></span>
+                <img src="@item.BookCover" alt="@item.AltText" style="width:163px;height:auto;" />
+            </div>
+            <h4 class="book-title" title="@item.BookName">@item.BookName</h4>
+            <p class="book-desc">@item.BookDesc</p>
+
+            <a href="~/home/book/@item.BookId" class="more">More</a>
+        </div>
+
+        i++;
+    }
+    <div class="clear"></div>
+
+
+</div> <!-- END of main -->

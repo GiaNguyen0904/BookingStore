@@ -1,0 +1,64 @@
+﻿@model BookStoreWeb.Models.ViewModels.HomeIndexViewModel
+
+<div id="templatemo_main">
+
+    <div id="templatemo_top_bar">
+
+        <div class="top-bar-left">
+            @await Html.PartialAsync("_CategoryDropdown", Model.Categories)
+        </div>
+
+        <div class="top-bar-right search-bar">
+            <form asp-controller="Home"
+                  asp-action="Index"
+                  method="get">
+                <input type="text" name="q"
+                       value="@ViewBag.SearchQuery"
+                       placeholder="Search books..." />
+                <input type="submit" value="Search" />
+            </form>
+        </div>
+
+    </div>
+
+    <div class="clear h40"></div>
+
+    @if (ViewBag.CurrentCategory != null)
+    {
+        <div style="margin-bottom: 20px; border-bottom: 1px solid #ccc;">
+            <h2>Category: @ViewBag.CurrentCategory</h2>
+        </div>
+    }
+
+    @{
+        int i = 0;
+    }
+
+    @if (Model.Books != null && Model.Books.Any())
+    {
+        @foreach (var item in Model.Books)
+        {
+            var extraClass = (i % 4 == 3) ? "no_margin_right" : "";
+
+            <div class="col one_fourth @extraClass book-card">
+                <div class="img_frame img_frame_13 img_nom">
+                    <span></span>
+                    <img src="@item.BookCover" alt="@item.AltText" style="width:163px;height:auto;" />
+                </div>
+                <h4 class="book-title" title="@item.BookName">@item.BookName</h4>
+                <p class="book-desc">@item.BookDesc</p>
+
+                <a href="~/home/book/@item.BookId" class="more">More</a>
+            </div>
+
+            i++;
+        }
+    }
+    else
+    {
+        <p>No books found in this category.</p>
+    }
+
+    <div class="clear"></div>
+
+</div> ```

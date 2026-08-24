@@ -1,0 +1,62 @@
+﻿@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+@model BookStoreWeb.Models.Order
+
+
+<section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                        <h3 class="card-title">Order</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+                    <form asp-controller="Order" asp-action="AddOrder" method="post">
+                <div class="card-body">
+                  <div class="form-group">
+                                <label for="CartId">CartId</label>
+                    <input type="text" 
+                           class="form-control" 
+                                       asp-for="CartId"
+                                       placeholder="Enter Cart ID">
+                  </div>
+                  <div class="form-group">
+                                <label for="ShipmentMethodId">ShipmentMethodId</label>
+                    <input type="text"
+                        class="form-control"
+                        asp-for="ShipmentMethodId"
+                        placeholder="Enter Id">
+                  </div>
+                  <div class="form-group">
+                                <label for="OrderDate">OrderDate</label>
+                    <input type="date"
+                        class="form-control"
+                        asp-for="OrderDate"
+                        placeholder="Enter date">
+                  </div>
+                  
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+
+
+          </div>
+          <!--/.col (left) -->
+         
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>

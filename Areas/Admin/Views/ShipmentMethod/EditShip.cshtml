@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+}
+
+@model BookStoreWeb.Models.ShipmentMethod
+
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-md-6">
+                <!-- general form elements -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">ShipmentMethod</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form asp-controller="ShipmentMethod"
+                          asp-action="EditShip" method="post">
+                        <input type="hidden" asp-for="ShipmentMethodId" />
+                        <div class="card-body">
+                            @* <div class="form-group">
+                                <label for="CategoryID">CategoryID</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="CategoryId"
+                                       placeholder="Enter Id">
+                            </div> *@
+                            <div class="form-group">
+                                <label for=MethodName">MethodName</label>
+                                <input type="text"
+                                       class="form-control"
+                                       asp-for="MethodName" placeholder="Enter name">
+                            </div>
+
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+
+
+            </div>
+            <!--/.col (left) -->
+
+        </div>
+        <!-- /.row -->
+    </div><!-- /.container-fluid -->
+</section>

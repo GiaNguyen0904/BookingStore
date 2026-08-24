@@ -1,0 +1,66 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "/Views/Shared/_Layout.cshtml"; // dùng layout cũ
+}
+
+<div id="templatemo_main">
+    <div class="login-box">
+        <h2>Login</h2>
+
+        <form method="post">
+            <!-- validation tổng -->
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input asp-for="Input.Email"
+                   type="email"
+                   placeholder="Email"
+                   class="form-control"
+                   autocomplete="username"
+                   required />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+
+            <input asp-for="Input.Password"
+                   type="password"
+                   placeholder="Password"
+                   class="form-control"
+                   autocomplete="current-password"
+                   required />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+            <div style="margin:10px 0">
+                <label>
+                    <input asp-for="Input.RememberMe" />
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="submit_btn">Login</button>
+        </form>
+
+        <div class="extra-links">
+            <span>
+                Don't have an account?
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register</a>
+            </span><br />
+
+            <span>
+                <a asp-page="./ForgotPassword">Forgot Password?</a>
+            </span>
+        </div>
+
+            <small>or login with</small>
+        <div class="social-login">
+            <button class="google">Google</button>
+            <button class="facebook">Facebook</button>
+        </div>
+    </div>
+
+    <div class="clear"></div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

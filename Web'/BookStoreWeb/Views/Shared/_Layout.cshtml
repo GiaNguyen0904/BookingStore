@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Bookstore, Free Template, templatemo</title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <link href="@Url.Content("~/css/templatemo_style.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/css/ddsmoothmenu.css")" rel="stylesheet" type="text/css" />
+
+
+    <!-- templatemo 360 bookstore -->
+    <!--
+    Bookstore Template
+    http://www.templatemo.com/preview/templatemo_360_bookstore
+    -->
+    <script type="text/javascript" src="~/~/js/jquery.min.js"></script>
+    <script type="text/javascript" src="~/~/js/ddsmoothmenu.js">
+
+        
+
+    </script>
+
+    <script type="text/javascript">
+
+        ddsmoothmenu.init({
+            mainmenuid: "templatemo_menu", //menu DIV id
+            orientation: 'h', //Horizontal or vertical menu: Set to "h" or "v"
+            classname: 'ddsmoothmenu', //class added to menu's outer DIV
+            //customtheme: ["#1c5a80", "#18374a"],
+            contentsource: "markup" //"markup" or ["container_id", "path_to_menu_file"]
+        })
+
+    </script>
+
+    <link rel="stylesheet" type="text/css" media="all" href="~/css/jquery.dualSlider.0.2.css" />
+
+    <script src="~/js/jquery-1.3.2.min.js" type="text/javascript"></script>
+    <script src="~/js/jquery.easing.1.3.js" type="text/javascript"></script>
+    <script src="~/js/jquery.timers-1.2.js" type="text/javascript"></script>
+    <script src="~/js/jquery.dualSlider.0.3.min.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function() {
+
+            $("#carousel").dualSlider({
+                auto:true,
+                autoDelay: 6000,
+                easingCarousel: "swing",
+                easingDetails: "easeOutBack",
+                durationCarousel: 1000,
+                durationDetails: 600
+            });
+
+        });
+
+    </script>
+
+    <script type="text/javascript" src="~/js/jquery-1-4-2.min.js"></script>
+    <link rel="stylesheet" href="~/css/slimbox2.css" type="text/css" media="screen" />
+    <script type="text/JavaScript" src="~/js/slimbox2.js"></script>
+
+</head>
+<body>
+    <div id="templatemo_header_wrapper">
+        <div id="templatemo_header">
+            <div id="site_title"><a href="/">Bookstore Template</a></div>
+            <div id="templatemo_menu" class="ddsmoothmenu">
+                <ul>
+                    <li class="@(ViewData["ActivePage"]?.ToString() == "Contact" ? "selected" : "")">
+                        <a href="/Home/Contact">Contact</a>
+                    </li>
+                    <li class="@(ViewData["ActivePage"]?.ToString() == "Cart" ? "selected" : "")">
+                        <a href="/Cart/Cart">Cart</a>
+                    </li>
+                    @if (User.Identity?.IsAuthenticated ?? false)  // Kiểm tra nếu người dùng đã đăng nhập
+                    {
+                        <!-- Admin -->
+                        if (User.IsInRole("Admin"))
+                        {
+                            <li class="@(ViewData["ActivePage"]?.ToString() == "Admin" ? "selected" : "")">
+                                <a href="/Admin">Admin</a>
+                            </li>
+                        }
+                        <li class="@(ViewData["ActivePage"]?.ToString() == "Account" ? "selected" : "")">
+                            <a href="/Account">Account</a>
+                        </li>
+                        <!-- Logout button -->
+                        <li class="@(ViewData["ActivePage"]?.ToString() == "Logout" ? "selected" : "")">
+                            <a href="#" onclick="document.getElementById('logoutForm').submit(); return false;">
+                                Logout
+                            </a>
+
+                            <form 
+                                id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post" style="display:none;">
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- Register/Login -->
+                        <li class="@(ViewData["ActivePage"]?.ToString() == "Register" ? "selected" : "")">
+                            <a href="/Identity/Account/Register">Register</a>
+                        </li>
+                        <li class="@(ViewData["ActivePage"]?.ToString() == "Login" ? "selected" : "")">
+                            <a href="/Identity/Account/Login">Login</a>
+                        </li>
+                    }
+                </ul>
+                <br style="clear: left" />
+            </div> <!-- end of templatemo_menu -->
+            <div class="clear"></div>
+        </div> <!-- END of header -->
+    </div> <!-- END of header wrapper -->
+
+    @RenderBody()
+
+    <div id="templatemo_footer_wrapper">
+        <div id="templatemo_footer">
+            <div class="col one_fourth">
+                <h4>Photo Gallery</h4>
+                <ul class="footer_gallery">
+                    <li><a href="~/images/templatemo_image_03_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_03.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_04_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_04.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_05_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_05.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_06_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_06.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_07_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_07.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_08_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_08.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_09_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_09.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_10_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_10.jpg" alt="image" /></a></li>
+                    <li><a href="~/images/templatemo_image_11_l.jpg" rel="lightbox[portfolio]"><img src="~/images/templatemo_image_11.jpg" alt="image" /></a></li>
+                </ul>
+                <div class="clear"></div>
+                <a href="portfolio.html" class="more">more</a>
+            </div>
+            <div class="col one_fourth">
+                <h4>Recent Posts</h4>
+                <ul class="no_bullet">
+                    <li>
+                        <span class="header"><a href="#">Pellentesque nec tempus</a></span>
+                        Phasellus porttitor lacus vel risus ullamcorper tempor.
+                    </li>
+                    <li>
+                        <span class="header"><a href="#">Ipsum dolor sit amet</a></span>
+                        Nunc facilisis auctor metus, at mollis urna dictum sit amet.
+                    </li>
+                    <li>
+                        <span class="header"><a href="#">Morbi tincidunt dictum leo</a></span>
+                        Aliquam aliquam lacus eros, ut cursus augue dolor.
+                    </li>
+                </ul>
+            </div>
+            <div class="col one_fourth">
+                <h4>Twitter</h4>
+                <ul class="no_bullet">
+                    <li>at scelerisque urna in tellus varius ultricies.</li>
+                    <li>Suspendisse enean <a href="#">#FREE</a> tincidunt massa in tellus varius ultricies.</li>
+                    <li>Aenean tincidunt massa in tellus varius ultricies. <a href="#">http://bit.ly/13IwZO</a></li>
+                    <li>Vulputate odio sit amet adipiscing lacus. <a href="#">http://bit.ly/IyyUoO</a></li>
+                </ul>
+            </div>
+            <div class="col one_fourth no_margin_right">
+                <h4>About</h4>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus porttitor lacus vel risus ullamcorper tempor. Pellentesque vestibulum vulputate odio sit amet adipiscing. Nunc facilisis auctor metus, at mollis urna dictum sit amet.
+                </p>
+                Copyright © 2048 <a href="#">Your Company Name</a> <!-- Credit: www.templatemo.com -->
+            </div>
+            <div class="clear"></div>
+        </div> <!-- END of footer -->
+    </div> <!-- END of footer wrapper -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

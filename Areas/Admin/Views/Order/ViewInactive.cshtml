@@ -1,0 +1,72 @@
+﻿@model List<BookStoreWeb.Models.Order>
+@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Category</h3>
+
+                        <p> @ViewBag.Thongbao </p>
+                        <div class="card-tools">
+                            <form method="post" asp-action="SearchByTotalPrice" asp-controller="Cart">
+                                <div class="input-group input-group-sm" style="width: 150px;">
+                                    <input type="text"
+                                           name="txtKeywords"
+                                           class="form-control float-right" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>OrderId</th>
+                                        <th>CartId</th>
+                                        <th>ShipmentMethodId</th>
+                                        <th>OrderDate</th>
+                                        <th>ConfirmDate</th>
+                                        <th>OrderStatus</th>
+                                        <th>Action</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Where(b => b.IsActive == false))
+                                    {
+                                        <tr>
+                                            <td>@item.OrderId</td>
+                                            <td>@item.CartId</td>
+                                            <td>@item.ShipmentMethodId</td>
+                                            <td>@item.OrderDate</td>
+                                            <td>@item.ConfirmDate</td>
+                                            <td>@item.OrderStatus</td>
+
+                                            <td>
+                                                <a asp-area="admin" asp-action="DeleteOrder" asp-controller="order" asp-route-id="@item.OrderId">Delete </a> |
+                                                <a asp-area="admin" asp-action="EditOrder" asp-controller="order" asp-route-id="@item.OrderId">Edit </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</section>

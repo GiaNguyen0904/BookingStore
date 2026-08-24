@@ -1,0 +1,65 @@
+﻿@model List<BookStoreWeb.Models.Discount>
+@{
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                       
+                        <p> @ViewBag.Thongbao </p>
+                        <div class="card-tools">
+                            <form method="post" asp-action="SearchByName" asp-controller="Discount">
+                                <div class="input-group input-group-sm" style="width: 150px;">
+                                    <input type="text"
+                                           name="txtKeywords"
+                                           class="form-control float-right" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-default">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h3 class="card-title">Discount</h3>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="example2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>DiscountID</th>
+                                        <th>DiiscountName</th>
+                                        <th>DiscountPercentage</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Where(b => b.IsActive == true))
+                                    {
+                                        <tr>
+                                            <td>@item.DiscountId</td>
+                                            <td>@item.DiscountName</td>
+                                            <td>@item.DiscountPercentage</td>
+
+                                            <td>
+                                                <a asp-area="admin" asp-action="DeleteDiscount" asp-controller="discount" asp-route-id="@item.DiscountId">Delete </a> |
+                                                <a asp-area="admin" asp-action="EditDiscount" asp-controller="discount" asp-route-id="@item.DiscountId">Edit </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</section>
